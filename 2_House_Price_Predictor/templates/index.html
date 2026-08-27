@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bangalore House Price Predictor</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            background: #0b1117;
+            color: #f5f2eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .main-card {
+            width: 100%;
+            max-width: 900px;
+            background: #141b22;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+        }
+
+        .hero {
+            padding: 48px 50px 42px;
+            background: linear-gradient(135deg, #18242d 0%, #111920 55%, #0d141a 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            color: #c8a86b;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .brand-dot {
+            width: 8px;
+            height: 8px;
+            background: #c8a86b;
+            border-radius: 50%;
+            box-shadow: 0 0 12px rgba(200, 168, 107, 0.6);
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(34px, 5vw, 52px);
+            line-height: 1.1;
+            font-weight: 600;
+            letter-spacing: -1px;
+            color: #f8f5ee;
+        }
+
+        .hero h1 span {
+            color: #c8a86b;
+        }
+
+        .hero p {
+            margin: 18px 0 0;
+            max-width: 620px;
+            color: #9da8b0;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .form-section {
+            padding: 42px 50px 48px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #c8a86b;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .form-row-custom {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .form-group-custom {
+            margin-bottom: 22px;
+        }
+
+        .form-group-custom label {
+            display: block;
+            margin-bottom: 9px;
+            color: #dfe3e5;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #c8a86b;
+            font-size: 13px;
+            pointer-events: none;
+        }
+
+        .form-control-custom {
+            width: 100%;
+            height: 54px;
+            padding: 0 16px 0 44px;
+            background: #111920;
+            border: 1px solid #2b3740;
+            border-radius: 12px;
+            color: #f4f1e9;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        .form-control-custom::placeholder {
+            color: #66727b;
+        }
+
+        .form-control-custom:hover {
+            border-color: #45535d;
+        }
+
+        .form-control-custom:focus {
+            border-color: #c8a86b;
+            box-shadow: 0 0 0 3px rgba(200, 168, 107, 0.10);
+            background: #141d24;
+        }
+
+        select.form-control-custom {
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+        }
+
+        .select-arrow {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #89949c;
+            pointer-events: none;
+            font-size: 11px;
+        }
+
+        .predict-button {
+            width: 100%;
+            height: 58px;
+            margin-top: 6px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #d3b477, #b38c4d);
+            color: #17130d;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 25px rgba(179, 140, 77, 0.18);
+        }
+
+        .predict-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(179, 140, 77, 0.28);
+            filter: brightness(1.05);
+        }
+
+        .predict-button:active {
+            transform: translateY(0);
+        }
+
+        .predict-button:disabled {
+            cursor: wait;
+            opacity: 0.75;
+            transform: none;
+        }
+
+        .result-box {
+            min-height: 76px;
+            margin-top: 30px;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-radius: 14px;
+            background: #1c2228;
+            border: 1px solid rgba(200, 168, 107, 0.12);
+        }
+
+        #prediction {
+            color: #c8a86b;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .hero {
+                padding: 36px 28px;
+            }
+
+            .form-section {
+                padding: 32px 28px 36px;
+            }
+
+            .form-row-custom {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-card">
+
+        <div class="hero">
+            <div class="brand">
+                <span class="brand-dot"></span>
+                Bangalore Real Estate
+            </div>
+
+            <h1>
+                Find the value of your
+                <span>home!</span>
+            </h1>
+
+            <p>
+                Get an estimated Bangalore property price using
+                our machine learning powered prediction model.
+            </p>
+        </div>
+
+        <div class="form-section">
+
+            <div class="section-title">
+                Property Details
+            </div>
+
+            <form id="predictionForm">
+
+                <div class="form-row-custom">
+
+                    <div class="form-group-custom">
+                        <label for="location">
+                            Location
+                        </label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon"></span>
+
+                            <select
+                                class="form-control-custom"
+                                id="location"
+                                name="location"
+                                required>
+
+                                {% for location in locations %}
+                                <option value="{{ location }}">{{ location }}</option>
+                                {% endfor %}
+
+                            </select>
+
+                            <span class="select-arrow">▼</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group-custom">
+                        <label for="bhk">
+                            Number of BHK
+                        </label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon"></span>
+
+                            <input
+                                type="number"
+                                class="form-control-custom"
+                                id="bhk"
+                                name="bhk"
+                                min="1"
+                                step="1"
+                                placeholder="e.g. 2"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="form-group-custom">
+                        <label for="bath">
+                            Bathrooms
+                        </label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon"></span>
+
+                            <input
+                                type="number"
+                                class="form-control-custom"
+                                id="bath"
+                                name="bath"
+                                min="1"
+                                step="1"
+                                placeholder="e.g. 2"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="form-group-custom">
+                        <label for="total_sqft">
+                            Square Feet
+                        </label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon"></span>
+
+                            <input
+                                type="number"
+                                class="form-control-custom"
+                                id="total_sqft"
+                                name="total_sqft"
+                                min="100"
+                                step="1"
+                                placeholder="e.g. 1200"
+                                required>
+                        </div>
+                    </div>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="predict-button"
+                    id="predictButton">
+                    Predict Property Price
+                </button>
+
+            </form>
+
+            <div class="result-box">
+                <span id="prediction">
+                    Enter your property details above
+                </span>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("predictionForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            var form = this;
+            var fd = new FormData(form);
+            var xhr = new XMLHttpRequest();
+            var button = document.getElementById("predictButton");
+            var result = document.getElementById("prediction");
+
+            result.innerHTML = "Calculating your estimated property value...";
+            button.innerHTML = "Calculating...";
+            button.disabled = true;
+
+            xhr.open("POST", "/predict", true);
+
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === XMLHttpRequest.DONE) {
+                    button.disabled = false;
+                    button.innerHTML = "Predict Property Price";
+
+                    if (xhr.status === 200) {
+                        result.innerHTML = "Estimated Value: ₹ " + xhr.responseText + " Lakhs";
+                    } else {
+                        result.innerHTML = "Unable to calculate price. Please check your details.";
+                    }
+                }
+            };
+
+            xhr.onerror = function() {
+                button.disabled = false;
+                button.innerHTML = "Predict Property Price";
+                result.innerHTML = "Connection error. Please try again.";
+            };
+
+            xhr.send(fd);
+        });
+    </script>
+
+</body>
+
+</html>
